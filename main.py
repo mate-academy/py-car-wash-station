@@ -23,14 +23,14 @@ class CarWashStation:
             if car.clean_mark < self.clean_power:
                 cost += self.calculate_washing_price(car)
                 car.clean_mark = self.clean_power
-        return cost
+        return round(cost, 1)
 
     def wash_single_car(self, car) -> float:
         cost = 0
         if car.clean_mark < self.clean_power:
             cost += self.calculate_washing_price(car)
             car.clean_mark = self.clean_power
-        return cost
+        return round(cost, 1)
 
     def rate_service(self, rate: int):
         self.average_rating = round((self.average_rating * self.count_of_ratings + rate) / (self.count_of_ratings + 1),1)
