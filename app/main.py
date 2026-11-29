@@ -17,6 +17,17 @@ class CarWashStation:
         self.average_rating = average_rating
         self.count_of_ratings = count_of_ratings
         
-        def wash_single_car(self, car):
+ def wash_single_car(self, car):
     if self.clean_power > car.clean_mark:
         car.clean_mark = self.clean_power
+
+ def calculate_washing_price(self, car):
+        price = (
+            car.comfort_class
+            * (self.clean_power - car.clean_mark)
+            * self.average_rating
+            / self.distance_from_city_center
+        )
+        return round(price, 1)
+
+         
