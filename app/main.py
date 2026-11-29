@@ -18,11 +18,11 @@ class CarWashStation:
         self.count_of_ratings = count_of_ratings
         
     def wash_single_car(self, car):
-    if self.clean_power > car.clean_mark:
+       if self.clean_power > car.clean_mark:
         car.clean_mark = self.clean_power
 
     def calculate_washing_price(self, car):
-        price = (
+       price = (
             car.comfort_class
             * (self.clean_power - car.clean_mark)
             * self.average_rating
@@ -31,8 +31,8 @@ class CarWashStation:
         return round(price, 1)
 
     def serve_cars(self, cars):
-    income = 0
-    for car in cars:
+        income = 0
+        for car in cars:
         if car.clean_mark < self.clean_power:
             income += self.calculate_washing_price(car)
             self.wash_single_car(car)
@@ -43,5 +43,12 @@ total_rating = (
     + rating
 )
  ws.rate_service(5)
-print(ws.average_rating)    # 4.0
+print(ws.average_rating)    
 print(ws.count_of_ratings)         
+
+bmw = Car(3, 3, "BMW")
+audi = Car(4, 9, "Audi")
+ws = CarWashStation(5, 6, 3.5, 6)
+print(ws.serve_cars([bmw, audi]))  
+print(bmw.clean_mark)              
+print(audi.clean_mark) 
