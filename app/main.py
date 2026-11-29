@@ -1,8 +1,9 @@
-
+   
     class Car:
     def __init__(self, comfort_class, clean_mark, brand):
-        # store the three arguments
-        pass
+        self.comfort_class = comfort_class
+        self.clean_mark = clean_mark
+        self.brand = brand
 
 class CarWashStation:
     def __init__(
@@ -12,6 +13,9 @@ class CarWashStation:
         average_rating,
         count_of_ratings,
     ):
-        # store the four arguments
-        pass
-    
+        self.distance_from_city_center = distance_from_city_center
+        self.clean_power = clean_power
+        self.average_rating = average_rating
+        self.count_of_rating = count_of_rating
+        
+            
