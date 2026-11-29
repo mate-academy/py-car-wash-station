@@ -14,4 +14,4 @@ class CarWashStation:
     ):
         # store the four arguments
         pass
-    pass
+    
