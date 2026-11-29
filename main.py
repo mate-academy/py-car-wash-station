@@ -37,8 +37,7 @@ class CarWashStation:
 bmw = Car(comfort_class=3, clean_mark=3, brand='BMW')
 audi = Car(comfort_class=4, clean_mark=9, brand='Audi')
 
-print("BMW: ", bmw.clean_mark)
-print("Audi: ", audi.clean_mark)
+
 
 wash_station = CarWashStation(
         distance_from_city_center=5,
@@ -48,10 +47,6 @@ wash_station = CarWashStation(
     )
 
 income = wash_station.serve_cars([bmw, audi])
-print("BMW: ", bmw.clean_mark)
-print("Audi: ", audi.clean_mark)
-print("Cost: ", income)
-
 
 wash_station = CarWashStation(
     distance_from_city_center=6,
@@ -60,13 +55,7 @@ wash_station = CarWashStation(
     count_of_ratings=11
 )
 
-print(wash_station.average_rating)    # 3.9
-print(wash_station.count_of_ratings)  # 11
 
-wash_station.rate_service(5)
-
-print(wash_station.average_rating)    # 4.0
-print(wash_station.count_of_ratings)  # 12
 
 
 
