@@ -79,7 +79,7 @@ print(audi.clean_mark) # 6
 ```
 
 2. `calculate_washing_price` - method, that calculates cost for a 
-single car wash,
+single car wash,,
 cost is calculated as: car's comfort class * difference between
 wash station's clean power and car's clean mark * car wash station 
 rating / car wash station 
