@@ -30,7 +30,7 @@ class CarWashStation:
     def calculate_washing_price(self, car: Car) -> float:
         if car.clean_mark < self.clean_power:
             return round((self.clean_power - car.clean_mark)
-                         * car.comfort_class * self.average_rating / 5
+                         * car.comfort_class * self.average_rating
                          / self.distance_from_city_center, 1)
 
     def wash_single_car(self, car: Car) -> int:
@@ -43,5 +43,4 @@ class CarWashStation:
                                      * self.count_of_ratings)
                                     / (self.count_of_ratings + 1), 1)
         self.count_of_ratings += 1
-
         return self.average_rating
