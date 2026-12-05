@@ -41,9 +41,7 @@ total_rating = (
     self.average_rating * self.count_of_ratings
     + rating
 )
- ws.rate_service(5)
-print(ws.average_rating)    
-print(ws.count_of_ratings)     
+     
     
     def rate_service(self, rating):
             total_rating = (
