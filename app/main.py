@@ -28,7 +28,7 @@ class CarWashStation:
             * self.average_rating
             / self.distance_from_city_center
        )
-        return round(price, 1)
+    return round(price, 1)
 
     def serve_cars(self, cars):
         income = 0
