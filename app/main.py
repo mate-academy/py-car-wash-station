@@ -3,7 +3,6 @@ class Car:
         self.comfort_class = comfort_class, int,
         self.clean_mark = clean_mark, int,
         self.brand = brand, str,
-        -> None:
 
 
 class CarWashStation:
