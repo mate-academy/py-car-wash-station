@@ -1,27 +1,29 @@
 class Car:
     def __init__(self, comfort_class, clean_mark, brand):
-        self.comfort_class = comfort_class
-        self.clean_mark = clean_mark
-        self.brand = brand
+        self.comfort_class = comfort_class, int,
+        self.clean_mark = clean_mark, int,
+        self.brand = brand, str,
+        -> None:
+
 
 class CarWashStation:
     def __init__(
         self,
-        distance_from_city_center,
-        clean_power,
-        average_rating,
-        count_of_ratings,
-    ):
+        distance_from_city_center, float,
+        clean_power, int, 
+        average_rating, float,
+        count_of_ratings, int,
+    ) -> None:
         self.distance_from_city_center = distance_from_city_center
         self.clean_power = clean_power
         self.average_rating = average_rating
         self.count_of_ratings = count_of_ratings
         
-    def wash_single_car(self, car):
+    def wash_single_car(self, car) -> None:
        if self.clean_power > car.clean_mark:
         car.clean_mark = self.clean_power
            
-    def calculate_washing_price(self, car):
+    def calculate_washing_price(self, car) -> None:
        price = (
             car.comfort_class
             * (self.clean_power - car.clean_mark)
@@ -30,7 +32,7 @@ class CarWashStation:
        )
     return round(price, 1)
 
-    def serve_cars(self, cars):
+    def serve_cars(self, cars) -> float:
         income = 0
         for car in cars:
             if car.clean_mark >= self.clean_power:
@@ -39,7 +41,7 @@ class CarWashStation:
             self.wash_single_car(car)
         return round(income, 1)
      
-    def rate_service(self, rating):
+    def rate_service(self, rating) -> None:
         total_rating = (
         self.average_rating * self.count_of_ratings + rating
             )
@@ -47,5 +49,3 @@ class CarWashStation:
         self.average_rating = round(
             total_rating / self.count_of_ratings,
                 1)
-        
-  
