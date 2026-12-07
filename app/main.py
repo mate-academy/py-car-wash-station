@@ -15,14 +15,12 @@ class CarWashStation:
         self.count_of_ratings = count_of_ratings
 
     def serve_cars(self, cars: list) -> float:
-        count_cars = 0
         income = 0
         for car in cars:
             if car.clean_mark < self.clean_power:
                 income += self.calculate_washing_price(car)
-                count_cars += 1
                 self.wash_single_car(car)
-        return income
+        return round(income, 1)
 
     def calculate_washing_price(self, car: Car) -> float:
         return round((car.comfort_class
@@ -31,11 +29,12 @@ class CarWashStation:
                      / self.distance_from_city_center, 1)
 
     def wash_single_car(self, car: Car) -> None:
-        car.clean_mark = self.clean_power
+        if car.clean_mark < self.clean_power:
+            car.clean_mark = self.clean_power
 
-    def rate_service(self, param: int) -> None:
+    def rate_service(self, new_rate_service: int) -> None:
         self.average_rating = round((self.average_rating
-                                     * self.count_of_ratings + param)
+                                    * self.count_of_ratings + new_rate_service)
                                     / (self.count_of_ratings + 1), 1)
         self.count_of_ratings += 1
 
