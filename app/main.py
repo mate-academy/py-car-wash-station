@@ -31,17 +31,14 @@ class CarWashStation:
                 income += self.calculate_washing_price(car)
                 self.wash_single_car(car)
 
-        return income
+        return round(income, 1)
 
     def calculate_washing_price(self, car: Car) -> float:
-        price = (
-            car.comfort_class
-            * (self.clean_power - car.clean_mark)
-            * self.average_rating
-            / self.distance_from_city_center
-        )
+        cleanliness_diff = self.clean_power - car.clean_mark
+        base_price = car.comfort_class * cleanliness_diff * self.average_rating
+        price = base_price / self.distance_from_city_center
 
-        return round(price, 1)
+        return price
 
     def wash_single_car(self, car: Car) -> None:
         if car.clean_mark < self.clean_power:
