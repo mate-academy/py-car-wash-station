@@ -1,8 +1,8 @@
 class Car:
     def __init__(self, comfort_class, clean_mark, brand):
-        self.comfort_class = comfort_class
-        self.clean_mark = clean_mark
-        self.brand = brand
+        self.comfort_class = comfort_class, int
+        self.clean_mark = clean_mark, int
+        self.brand = brand, str
 
 
 class CarWashStation:
@@ -43,7 +43,7 @@ class CarWashStation:
     def rate_service(self, rating: int) -> None:
         total_rating = (
             self.average_rating * self.count_of_ratings + rating
-            )
+        )
         self.count_of_ratings += 1
         self.average_rating = round(
             total_rating / self.count_of_ratings,
