@@ -38,7 +38,7 @@ class CarWashStation:
             income += self.calculate_washing_price(car)
             self.wash_single_car(car)
         return round(income, 1)
-     def rate_service(self, rating: int) -> None:
+    def rate_service(self, rating: int) -> None:
         total_rating = (
             self.average_rating * self.count_of_ratings + rating
         )
