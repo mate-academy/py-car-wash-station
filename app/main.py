@@ -3,8 +3,8 @@ class Car:
     ) -> None:
         self.comfort_class = comfort_class
         self.clean_mark = clean_mark
-        self.brand = brand
-        
+        self.brand = brand        
+
 
 class CarWashStation:
     def __init__(
