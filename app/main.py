@@ -1,5 +1,5 @@
 class Car:
-    def __init__(self, comfort_class, clean_mark, brand):
+    def __init__(self, comfort_class, clean_mark, brand:
         self.comfort_class = comfort_class, int
         self.clean_mark = clean_mark, int
         self.brand = brand, str
