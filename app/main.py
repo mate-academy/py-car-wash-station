@@ -60,30 +60,3 @@ class CarWashStation:
             (total_rating + rating) / self.count_of_ratings,
             1
         )
-
-
-# Examples:
-
-bmw = Car(3, 3, "BMW")
-audi = Car(4, 9, "Audi")
-wash_station = CarWashStation(5, 6, 3.5, 6)
-income = wash_station.serve_cars([bmw, audi])
-print(income)           # 6.3
-print(bmw.clean_mark)   # 6
-print(audi.clean_mark)  # 9
-
-bmw = Car(3, 3, "BMW")
-audi = Car(4, 2, "Audi")
-wash_station = CarWashStation(5, 6, 3.5, 6)
-income = wash_station.serve_cars([bmw, audi])
-print(income)           # 17.5
-print(bmw.clean_mark)   # 6
-print(audi.clean_mark)  # 6
-
-ws = CarWashStation(6, 8, 3.9, 11)
-ford = Car(2, 1, "Ford")
-print(ws.calculate_washing_price(ford))  # 9.1
-print(ford.clean_mark)                   # 1
-ws.rate_service(5)
-print(ws.count_of_ratings)  # 12
-print(ws.average_rating)    # 4.0
