@@ -77,7 +77,8 @@ class CarWashStation:
         :param car: car to wash
         :return:
         """
-        car.clean_mark = self.clean_power
+        if car.clean_mark < self.clean_power:
+            car.clean_mark = self.clean_power
 
     def rate_service(self, rate: float) -> None:
         """
