@@ -1,6 +1,6 @@
 class Car:
     def __init__(self, comfort_class: int,
-                 clean_mark: int, brand: str) -> None:
+                 clean_mark: int, brand: str, **kwargs) -> None:
         """
 
         :param comfort_class:  comfort class of a car, from 1 to 7
@@ -8,9 +8,15 @@ class Car:
          from very dirty - 1 to absolutely clean - 10
         :param brand: brand of the car
         """
-        self.comfort_class = comfort_class
-        self.clean_mark = clean_mark
-        self.brand = brand
+
+        if len(kwargs) >= 3:
+            self.comfort_class = kwargs["comfort_class"]
+            self.clean_mark = kwargs["clean_mark"]
+            self.brand = kwargs["brand"]
+        else:
+            self.comfort_class = comfort_class
+            self.clean_mark = clean_mark
+            self.brand = brand
 
 
 class CarWashStation:
