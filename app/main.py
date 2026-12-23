@@ -25,8 +25,8 @@ class CarWashStation:
 
     def calculate_washing_price(self, car: Car) -> float:
         clean = self.clean_power - car.clean_mark
-        raiting = self.average_rating / self.distance_from_city_center
-        price = car.comfort_class * clean * raiting
+        rating = self.average_rating / self.distance_from_city_center
+        price = car.comfort_class * clean * rating
         return round(price, 1)
 
     def wash_single_car(self, car: Car) -> None:
