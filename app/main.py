@@ -22,7 +22,7 @@ class CarWashStation:
                 income_prediction = self.calculate_washing_price(car)
                 self.wash_single_car(car)
                 income += income_prediction
-        return income
+        return round(income, 1)
 
     def calculate_washing_price(self, car: Car) -> float:
         cleaning_value = self.clean_power - car.clean_mark
@@ -31,7 +31,8 @@ class CarWashStation:
         return round(res, 1)
 
     def wash_single_car(self, car: Car) -> None:
-        car.clean_mark = self.clean_power
+        if self.clean_power > car.clean_mark:
+            car.clean_mark = self.clean_power
 
     def rate_service(self, rating: float) -> None:
         new_count = self.count_of_ratings + 1
