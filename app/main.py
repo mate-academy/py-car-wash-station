@@ -9,11 +9,11 @@ class CarWashStation:
     def __init__(self, distance_from_city_center: float,
                  clean_power: int,
                  average_rating: float,
-                 count_of_rating: int):
+                 count_of_ratings: int):
         self.distance_from_city_center = distance_from_city_center
         self.clean_power = clean_power
         self.average_rating = average_rating
-        self.count_of_rating = count_of_rating
+        self.count_of_ratings = count_of_ratings
 
     def calculate_washing_price(self, car: Car) -> float:
         price = (car.comfort_class * (self.clean_power - car.clean_mark)
@@ -33,7 +33,7 @@ class CarWashStation:
         return round(income, 1)
 
     def rate_service(self,rate: float) -> None:
-        total_rating = self.average_rating * self.count_of_rating + rate
-        self.count_of_rating += 1
-        self.average_rating = round(total_rating / self.count_of_rating, 1)
+        total_rating = self.average_rating * self.count_of_ratings + rate
+        self.count_of_ratings += 1
+        self.average_rating = round(total_rating / self.count_of_ratings, 1)
 
