@@ -1,9 +1,6 @@
 class Car:
     def __init__(
-        self,
-        brand: str,
-        comfort_level: int,
-        clean_mark: int,
+        self, brand: str, comfort_level: int, clean_mark: float
     ) -> None:
         self.brand = brand
         self.comfort_level = comfort_level
@@ -12,10 +9,7 @@ class Car:
 
 class CarWashStation:
     def __init__(
-        self,
-        rating: float,
-        distance: int,
-        clean_power: int,
+        self, rating: float, distance: int, clean_power: float
     ) -> None:
         self.rating = rating
         self.distance = distance
