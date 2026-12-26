@@ -24,7 +24,7 @@ class CarWashStation:
         )
         return round(price, 1)
 
-    def serve_cars(self, cars: list) -> float:
+    def serve_cars(self, cars: list[Car]) -> float:
         total = 0
         for car in cars:
             total += self.count_price(car)
