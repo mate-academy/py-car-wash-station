@@ -25,7 +25,7 @@ class CarWashStation:
         if self.clean_power > car.clean_mark:
             car.clean_mark = self.clean_power
 
-    def serve_cars(self, car_list):
+    def serve_cars(self, car_list: list[Car]) -> float:
         income = 0.0
         for car in car_list:
             price = self.calculate_washing_price(car)
@@ -34,7 +34,7 @@ class CarWashStation:
                 self.wash_single_car(car)
         return round(income, 1)
 
-    def rate_service(self, rate):
+    def rate_service(self, rate: float) -> None:
         total_score = self.average_rating * self.count_of_ratings
         total_score += rate
         self.count_of_ratings += 1
