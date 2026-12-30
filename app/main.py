@@ -33,7 +33,7 @@ class CarWashStation:
                 total_income += self.calculate_washing_price(car)
                 self.wash_single_car(car)
 
-        return total_income
+        return round(total_income, 1)
 
     def calculate_washing_price(self, car: Car) -> float:
         price = (car.comfort_class
