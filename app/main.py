@@ -7,7 +7,7 @@ class Car:
 
 
 class CarWashStation:
-    def __init__(self, distance_from_city_center: int, clean_power: int,
+    def __init__(self, distance_from_city_center: float, clean_power: int,
                  average_rating: float, count_of_ratings: int) -> None:
         self.distance_from_city_center = distance_from_city_center
         self.clean_power = clean_power
@@ -15,12 +15,12 @@ class CarWashStation:
         self.count_of_ratings = count_of_ratings
 
     def serve_cars(self, cars_list: list) -> float:
-        result = 0
+        total_income = 0
         for car in cars_list:
             if car.clean_mark < self.clean_power:
-                result += self.calculate_washing_price(car)
+                total_income += self.calculate_washing_price(car)
                 self.wash_single_car(car)
-        return round(result, 1)
+        return round(total_income, 1)
 
     def calculate_washing_price(self, car: Car) -> float:
         price_per_one_car = (
