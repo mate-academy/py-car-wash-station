@@ -41,8 +41,3 @@ class CarWashStation:
             / (self.count_of_ratings + 1), 1)
         self.count_of_ratings += 1
         return self.average_rating
-
-
-bmw = Car(3, 3, "BMW")
-audi = Car(4, 9, "Audi")
-wash_station = CarWashStation(5, 6, 3.5, 6)
