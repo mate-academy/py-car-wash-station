@@ -29,12 +29,12 @@ class CarWashStation:
         return False
 
     def rate_service(self, rating: float) -> None:
-        new_rating = ((self.average_rating * self.count_of_ratings + rating)
-                      / (self.count_of_ratings + 1))
+        old_sum = self.average_rating * self.count_of_ratings
+        new_rating = (old_sum + rating) / (self.count_of_ratings + 1)
         self.average_rating = round(new_rating, 1)
         self.count_of_ratings += 1
 
-    def serve_cars(self, cars: list[Car]) -> None:
+    def serve_cars(self, cars: list[Car]) -> float:
         total_income = []
         for car in cars:
             income = self.calculate_washing_price(car)
